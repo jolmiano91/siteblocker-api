@@ -12,8 +12,14 @@ ZIP_PATH = "bert_model_finetuned.zip"
 
 if not os.path.exists(MODEL_DIR):
     print("📦 Extracting model files...")
+ZIP_PATH = "bert_model_finetuned.zip"
+
+if os.path.exists(ZIP_PATH):
     with zipfile.ZipFile(ZIP_PATH, "r") as zip_ref:
-        zip_ref.extractall(MODEL_DIR)
+        zip_ref.extractall("model")
+else:
+    print("⚠️ Model file not found, skipping load for now.")
+)
 
 # === 2️⃣ Load tokenizer and model ===
 print("🚀 Loading BERT model...")
@@ -55,3 +61,4 @@ def predict():
 # === 4️⃣ Run locally (Render uses gunicorn to start this) ===
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
+
